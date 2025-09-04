@@ -1,4 +1,4 @@
-const settings = {
+export const settings = {
   formSelector: ".modal__form",
   inputSelector: ".modal__input",
   submitButtonSelector: ".modal__submit-button",
@@ -14,7 +14,7 @@ const showInputError = (formElement, inputElement, errorMessage, settings) => {
   errorElement.textContent = errorMessage;
 };
 
-const hideInputError = (formElement, inputElement, settings) => {
+export const hideInputError = (formElement, inputElement, settings) => {
   const errorMessageID = inputElement.id + "-error";
   const errorElement = formElement.querySelector("#" + errorMessageID);
   inputElement.classList.remove(settings.inputErrorClass);
@@ -36,9 +36,9 @@ const toggleButtonState = (inputList, buttonElement, settings) => {
   }
 };
 
-const disableButton = (buttonElement, settings) => {
-  buttonElement.disabled = true;
+export const disableButton = (buttonElement, settings) => {
   buttonElement.classList.add(settings.inactiveButtonClass);
+  buttonElement.disabled = true;
 };
 
 const checkInputValidity = (formElement, inputElement) => {
@@ -71,11 +71,9 @@ const setEventListeners = (formElement, settings) => {
   });
 };
 
-const enableValidation = (settings) => {
+export const enableValidation = (settings) => {
   const formList = document.querySelectorAll(settings.formSelector);
   formList.forEach((formElement) => {
     setEventListeners(formElement, settings);
   });
 };
-
-enableValidation(settings);

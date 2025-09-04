@@ -1,4 +1,5 @@
 .modal {
+  z-index: 4;
   visibility: hidden;
   padding: 0 10px;
   display: flex;
@@ -168,6 +169,90 @@
   opacity: 40%;
 }
 
+/* Delete Modal begins here */
+
+.modal__del__title {
+  text-align: center;
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+
+  margin: 32px;
+  color: #212121;
+}
+
+.modal__del__close-button {
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  background: none;
+  position: absolute;
+  right: -37px;
+  top: -7px;
+  border-style: none;
+}
+
+.modal__del__close-button:hover {
+  opacity: 40%;
+}
+
+.modal__buttons {
+  font-size: 16px;
+  padding: 0;
+  margin: 0 0 32px;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.modal__delete__confirm {
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 100%;
+  cursor: pointer;
+  border-style: none;
+  color: #212121;
+  background-color: #ff6565;
+  width: 156px;
+  padding: 18px;
+  border-radius: 8px;
+}
+
+.modal__delete__confirm:hover {
+  background-color: #ff3333;
+}
+
+.modal__delete__cancel {
+  cursor: pointer;
+  border-color: #212121;
+  color: #212121;
+  background-color: #fff;
+  width: 156px;
+  padding: 18px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 100%;
+  border-radius: 8px;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+@media screen and (max-width: 730px) {
+  .modal__del__close-button {
+    top: -50px;
+    right: 0;
+  }
+}
+
+.modal__delete__cancel:hover {
+  background-color: #212121;
+  color: #fff;
+}
+
 @media screen and (max-width: 650px) {
   .modal__image_close {
     top: -40px;
@@ -209,5 +294,11 @@
   .modal__submit-button {
     max-width: none;
     width: 100%;
+  }
+
+  .modal__buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
   }
 }
