@@ -53,7 +53,7 @@ api
     });
   })
   .catch((err) => {
-    console.error(err);
+    console.error("Failed to update page:", err);
   });
 
 function getCardElement(data) {
@@ -83,7 +83,7 @@ function getCardElement(data) {
           likeButton.classList.remove("card__like-button_active");
         })
         .catch((err) => {
-          console.error(err);
+          console.error("Failed to unlike post:", err);
         });
     } else {
       api
@@ -92,7 +92,7 @@ function getCardElement(data) {
           likeButton.classList.add("card__like-button_active");
         })
         .catch((err) => {
-          console.error(err);
+          console.error("Failed to like post:", err);
         });
     }
   });
@@ -123,12 +123,14 @@ const deleteHandler = (data, cardElement) => {
       .deleteCard(cardId)
       .then((res) => {
         element.remove();
-        modalDelBtn.textContent = "Delete";
         closeModal(delModal);
       })
 
       .catch((err) => {
-        console.error(err);
+        console.error("Failed to delete a post:", err);
+      })
+      .finally(() => {
+        modalDelBtn.textContent = "Delete";
       });
   };
 
@@ -161,6 +163,7 @@ function closeModal(modal) {
     modalDelBtn.removeEventListener("click", activeDeleteHandler);
     activeDeleteHandler = null;
   }
+  postModal.removeEventListener("submit", handlePostFormSubmit);
   modalDelCancel.removeEventListener("click", handleCancel);
   modal.classList.remove("modal_is-opened");
   document.removeEventListener("keydown", handleEscape);
@@ -187,6 +190,7 @@ function handleCloseBtn() {
 handleCloseBtn();
 
 newPostButton.addEventListener("click", function () {
+  postModal.addEventListener("submit", handlePostFormSubmit);
   openModal(postModal);
 });
 
@@ -210,7 +214,7 @@ function handleprofileModalSubmit(evt) {
     })
 
     .catch((err) => {
-      console.error(err);
+      console.error("Failed to update user Info:", err);
     })
     .finally(() => {
       submitButton.textContent = "Save";
@@ -231,7 +235,7 @@ function handleAvatarModalSubmit(evt) {
       closeModal(avatarModal);
     })
     .catch((err) => {
-      console.error(err);
+      console.error("Failed to upload avatar:", err);
     })
     .finally(() => {
       submitButton.textContent = "Save";
@@ -259,22 +263,21 @@ function handlePostFormSubmit(evt) {
       closeModal(postModal);
     })
     .catch((err) => {
-      console.error(err);
+      console.error("Failed to create a post:", err);
     })
     .finally(() => {
       submitButton.textContent = "Save";
     });
 }
-postModal.addEventListener("submit", handlePostFormSubmit);
-{
-}
 
-const modal = document.querySelectorAll(".modal").forEach((modal) => {
-  modal.addEventListener("click", function (evt) {
-    if (evt.target === modal) {
-      closeModal(modal);
-    }
+const modalOverlay = document
+  .querySelectorAll(".modal")
+  .forEach((modalOverlay) => {
+    modalOverlay.addEventListener("click", function (evt) {
+      if (evt.target === modalOverlay) {
+        closeModal(modalOverlay);
+      }
+    });
   });
-});
 
 enableValidation(settings);
