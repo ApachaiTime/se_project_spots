@@ -97,10 +97,6 @@ function getCardElement(data) {
     }
   });
 
-  avatarEditBtn.addEventListener("click", () => {
-    openModal(avatarModal);
-  });
-
   cardImage.addEventListener("click", () => {
     openModal(imageModal);
     modalImage.src = data.link;
@@ -114,6 +110,10 @@ function getCardElement(data) {
   return cardElement;
 }
 
+avatarEditBtn.addEventListener("click", () => {
+  openModal(avatarModal);
+});
+
 const deleteHandler = (data, cardElement) => {
   const handleDelete = () => {
     const cardId = data._id;
@@ -124,12 +124,12 @@ const deleteHandler = (data, cardElement) => {
       .then((res) => {
         element.remove();
         modalDelBtn.textContent = "Delete";
+        closeModal(delModal);
       })
 
       .catch((err) => {
         console.error(err);
       });
-    closeModal(delModal);
   };
 
   return handleDelete;
@@ -205,16 +205,16 @@ function handleprofileModalSubmit(evt) {
       profileName.textContent = nameInput.value;
       job.textContent = jobInput.value;
       evt.target.reset();
-
       disableButton(submitButton, settings);
-      submitButton.textContent = "Save";
+      closeModal(profileModal);
     })
 
     .catch((err) => {
       console.error(err);
+    })
+    .finally(() => {
+      submitButton.textContent = "Save";
     });
-
-  closeModal(profileModal);
 }
 
 function handleAvatarModalSubmit(evt) {
@@ -227,14 +227,15 @@ function handleAvatarModalSubmit(evt) {
     .then(() => {
       profileAvatar.src = avatarInput.value;
       evt.target.reset();
-      submitButton.textContent = "Save";
       disableButton(submitButton, settings);
+      closeModal(avatarModal);
     })
     .catch((err) => {
       console.error(err);
+    })
+    .finally(() => {
+      submitButton.textContent = "Save";
     });
-
-  closeModal(avatarModal);
 }
 avatarModal.addEventListener("submit", handleAvatarModalSubmit);
 profileModal.addEventListener("submit", handleprofileModalSubmit);
@@ -254,12 +255,14 @@ function handlePostFormSubmit(evt) {
       const cardElement = getCardElement(res);
       cardsList.prepend(cardElement);
       evt.target.reset();
-      submitButton.textContent = "Save";
       disableButton(submitButton, settings);
       closeModal(postModal);
     })
     .catch((err) => {
       console.error(err);
+    })
+    .finally(() => {
+      submitButton.textContent = "Save";
     });
 }
 postModal.addEventListener("submit", handlePostFormSubmit);
