@@ -8,6 +8,14 @@
   border-color: rgba(33, 33, 33, 0.4);
 }
 
+.profile__avatar__container {
+  font-family: "Poppins", Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+
+  border-color: rgba(33, 33, 33, 0.4);
+}
+
 .profile__column {
   display: flex;
   flex-direction: column;
@@ -16,6 +24,8 @@
 }
 
 .profile__avatar {
+  z-index: 0;
+  position: relative;
   border-radius: 8px;
   max-width: 190px;
   max-height: 190px;
@@ -74,6 +84,55 @@
 
 .profile__edit-button:hover {
   opacity: 100%;
+}
+
+.profile__img__overlay {
+  position: absolute;
+  visibility: hidden;
+  border-radius: 8px;
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0;
+  background: rgb(0, 0, 0, 50%);
+}
+
+.profile__avatar__container:hover .profile__avatar-btn {
+  visibility: visible;
+  opacity: 1;
+}
+
+.profile__avatar-btn {
+  z-index: 2;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  /* new button style for full size btn */
+  position: absolute;
+  border-radius: 8px;
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  align-items: flex-end;
+  opacity: 0;
+  background: rgb(0, 0, 0, 50%);
+}
+
+.profile__avatar__btn__img {
+  margin: 12px 0;
+}
+
+.profile__btn__text {
+  margin: 12px 0;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 100%;
 }
 
 .profile__post-button {
@@ -140,5 +199,27 @@
     width: 288px;
     justify-content: center;
     margin: 0 auto;
+  }
+
+  .profile__avatar-btn {
+    display: flex;
+    align-self: end;
+    border-radius: 8px;
+    opacity: 100%;
+    margin: 52px, 6px, 6px, 52px;
+    max-width: 23px;
+    max-height: 23px;
+    margin: 52px 4px 4px 52px;
+
+    background: rgb(0, 0, 0, 50%);
+  }
+
+  .profile__btn__text {
+    visibility: hidden;
+  }
+
+  .profile__avatar__btn__img {
+    position: absolute;
+    margin: 4px;
   }
 }
